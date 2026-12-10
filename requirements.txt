@@ -1,0 +1,11 @@
+torch>=2.2
+numpy
+regex
+pyyaml
+gradio>=4
+matplotlib
+tensorboard
+# dev
+pytest
+hypothesis
+ruff

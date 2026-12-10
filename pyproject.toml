@@ -1,0 +1,26 @@
+[project]
+name = "tinygpt"
+version = "0.1.0"
+description = "A 5-30M parameter GPT built from scratch in PyTorch: BPE tokenizer, KV-cache, RoPE, SwiGLU, LoRA."
+requires-python = ">=3.11"
+dependencies = ["torch>=2.2", "numpy", "regex", "pyyaml"]
+
+[project.optional-dependencies]
+demo = ["gradio>=4"]
+plots = ["matplotlib"]
+track = ["tensorboard", "wandb"]
+dev = ["pytest", "hypothesis", "ruff", "matplotlib"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = [".venv", "runs", "data/raw"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B905"]

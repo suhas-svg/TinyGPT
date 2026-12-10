@@ -1,0 +1,21 @@
+# LoRA fine-tuning on the domain corpus. Model shape comes from the base checkpoint.
+# Sweep the rank with overrides: lora.r=16 lora.alpha=32 train.out_dir=runs/lora_r16
+data:
+  dir: data/domain
+lora:
+  r: 8
+  alpha: 16          # alpha / r = 2
+  dropout: 0.05
+  targets: [attn.qkv, attn.proj]     # add mlp.up, mlp.down (and mlp.gate for SwiGLU) for the MLP variant
+train:
+  out_dir: runs/lora_r8
+  batch_size: 32
+  grad_accum: 4
+  max_steps: 2000
+  lr: 2.0e-4
+  warmup_min: 50
+  weight_decay: 0.0
+  eval_interval: 100
+  eval_iters: 40
+  ckpt_interval: 500
+  early_stop_patience: 5

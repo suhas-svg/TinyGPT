@@ -1,0 +1,25 @@
+# Tiny: ~5M params with an 8k vocab (~3M with the 4k Shakespeare vocab). CPU or any GPU.
+# Debugging config: run this end to end on TinyShakespeare before scaling up.
+model:
+  block_size: 256
+  n_layer: 4
+  n_head: 4
+  d_model: 256
+  dropout: 0.1
+  pos_encoding: learned
+  norm: layernorm
+  mlp: gelu
+  attn_impl: manual
+data:
+  dir: data/shakespeare
+train:
+  out_dir: runs/tiny
+  batch_size: 32
+  grad_accum: 1
+  max_steps: 2000
+  lr: 1.0e-3
+  warmup_min: 100
+  eval_interval: 250
+  eval_iters: 20
+  ckpt_interval: 500
+  sample_tokens: 200

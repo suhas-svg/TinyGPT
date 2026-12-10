@@ -1,0 +1,6 @@
+base: small.yaml
+model:
+  norm: rmsnorm
+  mlp: swiglu
+train:
+  out_dir: runs/ablation_rmsnorm_swiglu

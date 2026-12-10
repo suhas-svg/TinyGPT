@@ -1,0 +1,5 @@
+base: small.yaml
+model:
+  pos_encoding: rope
+train:
+  out_dir: runs/ablation_rope

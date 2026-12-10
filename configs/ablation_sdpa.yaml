@@ -1,0 +1,5 @@
+base: small.yaml
+model:
+  attn_impl: sdpa
+train:
+  out_dir: runs/ablation_sdpa

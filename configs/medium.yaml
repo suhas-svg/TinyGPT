@@ -1,0 +1,12 @@
+# Medium: ~30M params. RTX 3060 12 GB or better, Colab A100.
+base: small.yaml
+model:
+  block_size: 1024
+  n_layer: 8
+  n_head: 8
+  d_model: 512
+train:
+  out_dir: runs/medium
+  batch_size: 16
+  grad_accum: 32
+  max_steps: 1500

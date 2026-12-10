@@ -1,0 +1,4 @@
+# Ablation runs share seed, data order and token budget; only the model flags differ.
+base: small.yaml
+train:
+  out_dir: runs/ablation_baseline

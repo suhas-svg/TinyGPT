@@ -1,0 +1,8 @@
+base: small.yaml
+model:
+  pos_encoding: rope
+  norm: rmsnorm
+  mlp: swiglu
+  attn_impl: sdpa
+train:
+  out_dir: runs/ablation_all
